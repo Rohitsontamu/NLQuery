@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Language to SQL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Natural Language to SQL Query Generator</h1>
+        
+        <div class="upload-section">
+            <h2>Step 1: Upload your data (CSV)</h2>
+            <form id="upload-form" enctype="multipart/form-data">
+                <input type="file" id="file-input" name="file" accept=".csv">
+                <button type="submit">Upload</button>
+            </form>
+            <div id="schema-display"></div>
+        </div>
+        
+        <div class="query-section">
+            <h2>Step 2: Ask a question</h2>
+            <form id="query-form">
+                <input type="text" id="question-input" placeholder="e.g., What is the total sales?">
+                <button type="submit">Generate Query</button>
+            </form>
+            <div id="query-result"></div>
+            <div id="result-table"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
